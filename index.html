@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Dummy Antam</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    .container { max-width: 400px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2 { text-align: center; margin-bottom: 20px; }
+    label { font-weight: bold; display: block; margin-top: 10px; }
+    input[type="text"], input[type="tel"] { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
+    .checkbox { margin-top: 15px; }
+    button { margin-top: 20px; width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .note { font-size: 12px; color: #444; margin-top: 10px; }
+  </style>
+  <script>
+    function validateForm(e) {
+      const ktp = document.getElementById("ktp").value;
+      if (ktp.length !== 16 || !/^[0-9]+$/.test(ktp)) {
+        alert("Nomor KTP harus 16 digit angka!");
+        e.preventDefault();
+        return false;
+      }
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h2>Daftar Antrian Dummy</h2>
+    <form onsubmit="return validateForm(event)">
+      <label for="nama">Nama KTP</label>
+      <input type="text" id="nama" name="nama" placeholder="Masukkan nama sesuai KTP" required>
+
+      <label for="ktp">Nomor KTP (16 digit)</label>
+      <input type="text" id="ktp" name="ktp" placeholder="Masukkan nomor KTP" maxlength="16" required>
+
+      <label for="hp">Nomor HP</label>
+      <input type="tel" id="hp" name="hp" placeholder="Masukkan nomor HP" required>
+
+      <div class="checkbox">
+        <input type="checkbox" id="cek1" required> <label for="cek1">Saya setuju data sesuai KTP</label><br>
+        <input type="checkbox" id="cek2" required> <label for="cek2">Saya akan membawa KTP asli</label>
+      </div>
+
+      <label for="captcha">Captcha: ketik angka 1234</label>
+      <input type="text" id="captcha" name="captcha" placeholder="Masukkan captcha" required>
+
+      <button type="submit">Daftar</button>
+
+      <p class="note">⚠️ WAJIB menunjukkan KTP fisik asli dan nomor HP sesuai data.</p>
+    </form>
+  </div>
+</body>
+</html>
